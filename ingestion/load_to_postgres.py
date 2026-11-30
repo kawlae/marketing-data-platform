@@ -13,9 +13,14 @@ df = pd.read_csv(CSV_PATH, parse_dates=["date"])
 
 with engine.begin() as conn:
     conn.execute(text("CREATE SCHEMA IF NOT EXISTS raw"))
+    exists = conn.execute(
+        text("SELECT to_regclass('raw.ads_performance')")).scalar()
+    if exists:
+        # Idempotent load: keep the table (dbt views depend on it), replace the rows
+        conn.execute(text("TRUNCATE raw.ads_performance"))
 
 df.to_sql("ads_performance", engine, schema="raw",
-          if_exists="replace", index=False)
+          if_exists="append", index=False)
 
 with engine.connect() as conn:
     total = conn.execute(
