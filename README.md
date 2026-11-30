@@ -16,10 +16,16 @@ Python ingestion → PostgreSQL (raw) → dbt staging → dbt marts (star schema
 | Storage | PostgreSQL on Docker | ✅ |
 | Transformation | dbt | ✅ |
 | Data quality | dbt tests (14) | ✅ |
-| Orchestration | Apache Airflow | 🔜 |
+| Orchestration | Apache Airflow | ✅ |
 | Infrastructure | Terraform | 🔜 |
 | CI/CD | GitHub Actions | 🔜 |
 | Visualization | Looker Studio | 🔜 |
+
+### Orchestration
+
+Daily Airflow DAG: `generate_sample_data >> load_to_postgres >> dbt_build`, with retries. The raw load is idempotent (truncate + append), so reruns never duplicate data.
+
+![Airflow DAG](docs/airflow_dag.png)
 
 ## Data model
 
@@ -76,7 +82,7 @@ dbt build
 - [x] Ingestion scripts + sample data
 - [x] Star schema design
 - [x] dbt models and tests
-- [ ] Airflow DAG
+- [x] Airflow DAG
 - [ ] Terraform + CI/CD
 - [ ] Dashboard
 
