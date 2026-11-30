@@ -19,9 +19,9 @@ End-to-end data platform for marketing analytics: ingesting ad platform and web 
 | Visualization | Looker Studio |
 
 ## Roadmap
-- [ ] Local environment with Docker
-- [ ] Ingestion scripts + sample data
-- [ ] Star schema design
+- [X] Local environment with Docker
+- [X] Ingestion scripts + sample data
+- [X] Star schema design
 - [ ] dbt models and tests
 - [ ] Airflow DAG
 - [ ] Terraform + CI/CD
