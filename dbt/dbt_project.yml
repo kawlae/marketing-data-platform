@@ -1,0 +1,14 @@
+name: 'marketing'
+version: '1.0.0'
+profile: 'marketing'
+
+model-paths: ["models"]
+
+models:
+  marketing:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
