@@ -1,9 +1,12 @@
 from datetime import datetime, timedelta
+from pathlib import Path
 
 from airflow.sdk import DAG
 from airflow.providers.standard.operators.bash import BashOperator
 
-PROJECT_DIR = "/workspaces/marketing-data-platform"
+# Project root = two levels above this file (airflow/dags/ -> project root),
+# so the DAG works no matter where the repository is cloned
+PROJECT_DIR = str(Path(__file__).resolve().parents[2])
 VENV_BIN = f"{PROJECT_DIR}/.venv/bin"  # pipeline env (pandas, dbt), separate from Airflow
 
 default_args = {
