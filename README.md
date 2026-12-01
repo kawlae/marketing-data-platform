@@ -1,6 +1,7 @@
 # Right Place
 
 *Everything in its right place:* an end-to-end marketing data platform.
+
 ![dbt lineage graph](docs/lineage.png)
 
 ## Architecture
