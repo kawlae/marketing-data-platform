@@ -9,6 +9,7 @@
 ```
 Airflow (daily) → Python ingestion → PostgreSQL (raw) → dbt staging → dbt marts (star schema) → analysis
 ```
+
 | Layer | Tool | Status |
 |---|---|---|
 | Ingestion | Python (pandas, SQLAlchemy) | ✅ |
