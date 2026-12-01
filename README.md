@@ -1,7 +1,6 @@
-# Marketing Data Platform
+# Right Place
 
-End-to-end data platform for marketing analytics: ingests paid media data, models it into a star schema with dbt and validates data quality with automated tests.
-
+*Everything in its right place:* an end-to-end marketing data platform.
 ![dbt lineage graph](docs/lineage.png)
 
 ## Architecture
