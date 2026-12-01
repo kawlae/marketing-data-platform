@@ -1,15 +1,14 @@
 # Right Place
 
-*Everything in its right place:* an end-to-end marketing data platform.
+*Everything in its right place:* an end-to-end marketing data platform that ingests paid media data, models it into a star schema with dbt, validates data quality with automated tests and runs daily on Airflow.
 
 ![dbt lineage graph](docs/lineage.png)
 
 ## Architecture
 
 ```
-Python ingestion → PostgreSQL (raw) → dbt staging → dbt marts (star schema) → analysis
+Airflow (daily) → Python ingestion → PostgreSQL (raw) → dbt staging → dbt marts (star schema) → analysis
 ```
-
 | Layer | Tool | Status |
 |---|---|---|
 | Ingestion | Python (pandas, SQLAlchemy) | ✅ |
@@ -66,6 +65,7 @@ dbt build
 
 ```
 ├── ingestion/        # Python scripts: generate and load raw data
+├── airflow/dags/     # Airflow DAG (daily pipeline)
 ├── dbt/
 │   ├── models/
 │   │   ├── staging/  # cleaning, dedup, type casting
